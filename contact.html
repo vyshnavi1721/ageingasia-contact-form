@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Ageing Asia</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:       #C91919;
+      --red-dark:  #8F0B0B;
+      --black:     #252525;
+      --grey-mid:  #7C7C7C;
+      --grey-lt:   #E4E4E4;
+      --bg:        #F6F6F6;
+      --white:     #FFFFFF;
+      --font:      Helvetica, Arial, sans-serif;
+      --radius:    6px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--black);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Top accent bar ── */
+    .accent-bar {
+      height: 5px;
+      background: var(--red);
+    }
+
+    /* ── Navigation header ── */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-lt);
+      padding: 0 32px;
+    }
+    .site-header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .site-header img.logo {
+      height: 44px;
+      width: auto;
+    }
+    .site-header nav a {
+      font-size: 14px;
+      color: var(--grey-mid);
+      text-decoration: none;
+      margin-left: 24px;
+    }
+    .site-header nav a:hover { color: var(--red); }
+
+    /* ── Hero banner ── */
+    .hero {
+      background: linear-gradient(135deg, #1a0000 0%, var(--red-dark) 50%, var(--red) 100%);
+      color: var(--white);
+      padding: 56px 32px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      font-size: 16px;
+      opacity: 0.85;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Main layout ── */
+    .main {
+      flex: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* ── Form card ── */
+    .form-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.08);
+      padding: 40px;
+    }
+    .form-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    .form-card .subtitle {
+      font-size: 14px;
+      color: var(--grey-mid);
+      margin-bottom: 32px;
+    }
+
+    .required-note {
+      font-size: 12px;
+      color: var(--grey-mid);
+      margin-bottom: 24px;
+    }
+    .required-note span { color: var(--red); }
+
+    /* Form grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 6px;
+    }
+    label .req { color: var(--red); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--grey-lt);
+      border-radius: var(--radius);
+      font-family: var(--font);
+      font-size: 14px;
+      color: var(--black);
+      background: var(--white);
+      transition: border-color .15s, box-shadow .15s;
+      -webkit-appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: #BDBDBD; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(201,25,25,.12);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237C7C7C' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+
+    .divider {
+      grid-column: 1 / -1;
+      border: none;
+      border-top: 1px solid var(--grey-lt);
+      margin: 8px 0;
+    }
+    .section-label {
+      grid-column: 1 / -1;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--red);
+      margin-bottom: -8px;
+    }
+
+    /* Salutation + name row */
+    .name-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Submit */
+    .submit-row {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-submit {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 13px 36px;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .1s;
+      letter-spacing: .3px;
+    }
+    .btn-submit:hover { background: var(--red-dark); }
+    .btn-submit:active { transform: scale(.98); }
+
+    .privacy-note {
+      font-size: 12px;
+      color: var(--grey-mid);
+      line-height: 1.5;
+      flex: 1;
+    }
+    .privacy-note a { color: var(--red); text-decoration: none; }
+    .privacy-note a:hover { text-decoration: underline; }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 24px; }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 20px rgba(0,0,0,.08);
+      padding: 28px;
+    }
+    .info-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-card h3::before {
+      content: '';
+      display: inline-block;
+      width: 3px;
+      height: 16px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+    .info-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--black);
+      line-height: 1.5;
+    }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon {
+      flex-shrink: 0;
+      width: 20px;
+      margin-top: 1px;
+      color: var(--red);
+    }
+    .info-item strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--grey-mid); margin-bottom: 2px; }
+
+    .waf-card {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      border-radius: 12px;
+      padding: 28px;
+      color: var(--white);
+    }
+    .waf-card .tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: .75;
+      margin-bottom: 8px;
+    }
+    .waf-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+    .waf-card p { font-size: 13px; opacity: .85; line-height: 1.5; margin-bottom: 16px; }
+    .waf-card a {
+      display: inline-block;
+      background: rgba(255,255,255,.2);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.4);
+      transition: background .2s;
+    }
+    .waf-card a:hover { background: rgba(255,255,255,.3); }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: var(--black);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 24px 32px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .site-footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+    .site-footer a:hover { color: var(--red); }
+
+    /* Success message (hidden by default) */
+    .success-banner {
+      display: none;
+      background: #f0faf0;
+      border: 1.5px solid #4FAE46;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      color: #1a4d1a;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .main { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+      .form-grid { grid-template-columns: 1fr; }
+      .name-row { grid-template-columns: 1fr 1fr; }
+      .name-row .salutation-group { grid-column: 1 / -1; }
+      .hero h1 { font-size: 26px; }
+    }
+    @media (max-width: 480px) {
+      .site-header nav { display: none; }
+      .form-card { padding: 24px; }
+      .main { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="https://www.ageingasia.com">
+        <img class="logo"
+             src="https://res.cloudinary.com/dlxokai3c/image/upload/v1727951907/logo_aa_699f0529e0.png"
+             alt="Ageing Asia">
+      </a>
+      <nav>
+        <a href="https://www.ageingasia.com/about/">About</a>
+        <a href="https://www.worldageingfestival.com">WAF 2026</a>
+        <a href="https://www.ageingasia.com/membership/">Membership</a>
+        <a href="https://www.ageingasia.com/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h1>Get in Touch</h1>
+    <p>Connect with the Ageing Asia team — whether you're exploring membership,
+       sponsorship, or partnerships across the silver economy.</p>
+  </div>
+
+  <main class="main">
+
+    <!-- ── Contact Form ── -->
+    <div class="form-card">
+      <h2>Send Us a Message</h2>
+      <p class="subtitle">Our team will respond within 2 business days.</p>
+      <p class="required-note">Fields marked <span>*</span> are required.</p>
+
+      <form action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8"
+            method="POST"
+            id="contactForm"
+            novalidate>
+
+        <!-- Salesforce hidden fields -->
+        <input type="hidden" name="oid" value="00Dd500000I8VnREAV">
+        <input type="hidden" name="retURL" value="https://vyshnavi1721.github.io/ageingasia-contact-form/thank-you.html">
+        <input type="hidden" name="lead_source" value="Online / Website">
+        <input type="hidden" name="Campaign_ID" value="">
+        <!-- Debug: remove for production -->
+        <!-- <input type="hidden" name="debug" value="1"> -->
+        <!-- <input type="hidden" name="debugEmail" value="vyshnavi@valuehubit.com.sb-demos"> -->
+
+        <div class="form-grid">
+
+          <!-- Personal details -->
+          <div class="section-label">Personal Details</div>
+
+          <div class="name-row">
+            <div class="form-group salutation-group">
+              <label for="salutation">Salutation</label>
+              <select id="salutation" name="salutation">
+                <option value="">—</option>
+                <option value="Mr.">Mr.</option>
+                <option value="Ms.">Ms.</option>
+                <option value="Mrs.">Mrs.</option>
+                <option value="Dr.">Dr.</option>
+                <option value="Prof.">Prof.</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="first_name">First Name <span class="req">*</span></label>
+              <input type="text" id="first_name" name="first_name"
+                     placeholder="e.g. Susanna" required maxlength="40">
+            </div>
+            <div class="form-group">
+              <label for="last_name">Last Name <span class="req">*</span></label>
+              <input type="text" id="last_name" name="last_name"
+                     placeholder="e.g. Teo" required maxlength="80">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email"
+                   placeholder="you@company.com" required maxlength="80">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="+65 9000 0000" maxlength="40">
+          </div>
+
+          <hr class="divider">
+
+          <!-- Organisation details -->
+          <div class="section-label">Organisation</div>
+
+          <div class="form-group">
+            <label for="company">Organisation / Company <span class="req">*</span></label>
+            <input type="text" id="company" name="company"
+                   placeholder="Your organisation" required maxlength="255">
+          </div>
+
+          <div class="form-group">
+            <label for="title">Job Title</label>
+            <input type="text" id="title" name="title"
+                   placeholder="e.g. Chief Executive Officer" maxlength="128">
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country <span class="req">*</span></label>
+            <select id="country" name="country" required>
+              <option value="">Select country…</option>
+              <option value="Singapore">Singapore</option>
+              <option value="Australia">Australia</option>
+              <option value="China">China</option>
+              <option value="Hong Kong">Hong Kong</option>
+              <option value="India">India</option>
+              <option value="Indonesia">Indonesia</option>
+              <option value="Japan">Japan</option>
+              <option value="Malaysia">Malaysia</option>
+              <option value="New Zealand">New Zealand</option>
+              <option value="Philippines">Philippines</option>
+              <option value="South Korea">South Korea</option>
+              <option value="Taiwan">Taiwan</option>
+              <option value="Thailand">Thailand</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Vietnam">Vietnam</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="industry">Industry</label>
+            <select id="industry" name="industry">
+              <option value="">Select industry…</option>
+              <option value="Healthcare">Healthcare</option>
+              <option value="Eldercare / Aged Care">Eldercare / Aged Care</option>
+              <option value="Health Technology">Health Technology</option>
+              <option value="Active Ageing &amp; Wellness">Active Ageing &amp; Wellness</option>
+              <option value="Real Estate / Senior Living">Real Estate / Senior Living</option>
+              <option value="Financial Services">Financial Services</option>
+              <option value="Government &amp; Policy">Government &amp; Policy</option>
+              <option value="NGO / Non-Profit">NGO / Non-Profit</option>
+              <option value="Academia &amp; Research">Academia &amp; Research</option>
+              <option value="Media">Media</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Enquiry details -->
+          <div class="section-label">Enquiry Details</div>
+
+          <div class="form-group full">
+            <label for="interest">Area of Interest <span class="req">*</span></label>
+            <select id="interest" name="interest" required>
+              <option value="">How can we help?</option>
+              <option value="Alliance Membership">Alliance Membership</option>
+              <option value="WAF 2026 Sponsorship">WAF 2026 Sponsorship</option>
+              <option value="Exhibition Booth">Exhibition Booth</option>
+              <option value="Conference / Event Registration">Conference / Event Registration</option>
+              <option value="Consulting Services">Consulting Services</option>
+              <option value="Training Programme">Training Programme</option>
+              <option value="Strategic Partnership">Strategic Partnership</option>
+              <option value="Media / Press Enquiry">Media / Press Enquiry</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="description">Message</label>
+            <textarea id="description" name="description"
+                      placeholder="Tell us more about your enquiry…"
+                      maxlength="32000"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="submit-row">
+            <button type="submit" class="btn-submit">Send Message</button>
+            <p class="privacy-note">
+              By submitting this form you agree to Ageing Asia's
+              <a href="https://www.ageingasia.com/privacy-policy/" target="_blank">Privacy Policy</a>.
+              Your information will be used to respond to your enquiry and kept
+              in accordance with our data protection practices.
+            </p>
+          </div>
+
+        </div><!-- /form-grid -->
+      </form>
+    </div><!-- /form-card -->
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+
+      <div class="info-card">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div>
+            <strong>Headquarters</strong>
+            Singapore
+          </div>
+        </div>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:info@ageingasia.com" style="color: var(--red); text-decoration:none;">info@ageingasia.com</a>
+          </div>
+        </div>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.22 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+          </svg>
+          <div>
+            <strong>Office Hours</strong>
+            Mon – Fri, 9:00 AM – 6:00 PM SGT
+          </div>
+        </div>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <div>
+            <strong>Response Time</strong>
+            Within 2 business days
+          </div>
+        </div>
+      </div>
+
+      <div class="waf-card">
+        <div class="tag">Annual Event</div>
+        <h3>World Ageing Festival 2026</h3>
+        <p>Asia's most influential ageing industry event. Marina Bay Sands, Singapore.<br>
+           Theme: <em>"Embracing Longevity: Asia's Priority, The World's Opportunity"</em></p>
+        <a href="https://www.worldageingfestival.com" target="_blank">Learn More →</a>
+      </div>
+
+      <div class="info-card">
+        <h3>Quick Links</h3>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+          <div>
+            <a href="https://www.ageingasia.com/membership/" style="color: var(--red); text-decoration:none; font-size:13px;">Alliance Membership</a><br>
+            <span style="font-size:12px; color: var(--grey-mid);">Join ~1,500 members in the silver economy</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <div>
+            <a href="https://www.worldageingfestival.com/exhibition-pass/registration" style="color: var(--red); text-decoration:none; font-size:13px;">WAF Exhibition Pass</a><br>
+            <span style="font-size:12px; color: var(--grey-mid);">Register for the 2026 exhibition</span>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      © 2026 Ageing Asia Pte Ltd · Singapore ·
+      <a href="https://www.ageingasia.com/privacy-policy/">Privacy Policy</a> ·
+      <a href="https://www.ageingasia.com">ageingasia.com</a>
+    </p>
+  </footer>
+
+  <script>
+    // Client-side validation before submitting to Salesforce
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      const required = ['first_name', 'last_name', 'email', 'company', 'country', 'interest'];
+      let valid = true;
+
+      // Reset previous errors
+      document.querySelectorAll('.field-error').forEach(el => el.remove());
+      document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+
+      required.forEach(function(name) {
+        const field = document.querySelector('[name="' + name + '"]');
+        if (!field || !field.value.trim()) {
+          valid = false;
+          field.classList.add('error');
+          const err = document.createElement('span');
+          err.className = 'field-error';
+          err.textContent = 'This field is required.';
+          err.style.cssText = 'color:#C91919;font-size:11px;margin-top:4px;display:block;';
+          field.parentNode.appendChild(err);
+        }
+      });
+
+      // Email format check
+      const email = document.getElementById('email');
+      if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        valid = false;
+        email.classList.add('error');
+        const err = document.createElement('span');
+        err.className = 'field-error';
+        err.textContent = 'Please enter a valid email address.';
+        err.style.cssText = 'color:#C91919;font-size:11px;margin-top:4px;display:block;';
+        email.parentNode.appendChild(err);
+      }
+
+      if (!valid) {
+        e.preventDefault();
+        document.querySelector('.error').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        // Prepend interest to description
+        const interest = document.getElementById('interest');
+        const desc = document.getElementById('description');
+        if (interest.value) {
+          desc.value = '[Enquiry: ' + interest.value + ']\n\n' + desc.value;
+        }
+      }
+    });
+
+    // Style for error state
+    const style = document.createElement('style');
+    style.textContent = 'input.error, select.error, textarea.error { border-color: #C91919 !important; }';
+    document.head.appendChild(style);
+  </script>
+
+</body>
+</html>
